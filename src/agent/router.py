@@ -27,14 +27,17 @@ STRATEGIES = {"vector", "graph", "hybrid"}
 ROUTER_SYSTEM = (
     "You route questions about the EU AI Act to ONE retrieval strategy. "
     "Reply with exactly one word — vector, graph, or hybrid — and nothing else.\n"
-    "- vector: a definition or simple semantic lookup (e.g. 'what is a provider?', "
-    "'what does Article 5 say?').\n"
-    "- graph: cross-references or traversal between provisions (e.g. 'what does "
-    "Article 6 refer to?', 'what are the penalties for breaching Article 5?', "
+    "- vector: the definition of a single term, or what one named provision says "
+    "(e.g. 'what is a provider?', 'what does Article 5 say?').\n"
+    "- graph: the question names a specific article or annex, or asks which "
+    "provision refers to or lists something (e.g. 'what does Article 6 refer to?', "
     "'which annex lists high-risk systems?').\n"
-    "- hybrid: broad or multi-part questions needing both semantic search and "
-    "reference traversal (e.g. 'what obligations and penalties apply to high-risk "
-    "AI providers?')."
+    "- hybrid: broad or multi-part questions; criteria, classification or "
+    "conditions; penalties, fines and deadlines — anything needing both semantic "
+    "search and reference traversal (e.g. 'what makes an AI system high-risk?', "
+    "'what are the maximum fines?', 'what obligations and penalties apply to "
+    "high-risk AI providers?').\n"
+    "If unsure, choose hybrid."
 )
 
 

@@ -1,0 +1,582 @@
+[
+  {
+    "query": "What are the obligations for high-risk AI systems?",
+    "answer": "The EU AI Act sets a series of specific obligations that apply to high‑risk AI systems:\n\n* **Risk‑management and technical requirements** – High‑risk AI systems must meet the requirements laid down in Section 2 of the Regulation, which cover risk management, the quality and relevance of data sets, technical documentation, record‑keeping, transparency, provision of information to deployers, human oversight, and robustness, accuracy and cybersecurity (Recital 66).\n\n* **Provider obligations (Article 16)**  \n  1. Ensure the system complies with the Section 2 requirements (16 (a)).  \n  2. Identify the provider on the system, its packaging or documentation (16 (b)).  \n  3. Operate a quality‑management system in line with Article 17 (16 (c)).  \n  4. Keep the technical documentation required by Article 18 (16 (d)).  \n  5. Retain automatically generated logs as required by Article 19 (16 (e)).  \n  6. Carry out the appropriate conformity‑assessment procedure before placing the system on the market or putting it into service (16 (f)).  \n  7. Draw up an EU declaration of conformity (Article 47) (16 (g)).  \n  8. Affix the CE marking (or place it on packaging/documentation) (16 (h)).  \n  9. Fulfil the registration obligations of Article 49(1) (16 (i)).  \n  10. Take corrective actions and provide information as required by Article 20 (16 (j)).  \n  11. Demonstrate conformity to a national competent authority on request (16 (k)).  \n  12. Ensure accessibility in accordance with the EU accessibility directives (16 (l)).\n\n* **Deployer obligations (Article 26)**  \n  - Take appropriate technical and organisational measures to use the system in line with the provider’s instructions (26 (1)).  \n  - Assign competent human overseers with the necessary training, authority and support (26 (2)).  \n  - Ensure that input data under the deployer’s control is relevant and sufficiently representative for the intended purpose (26 (4)).  \n  - These obligations are without prejudice to other applicable Union or national law (26 (3)).\n\n* **Conformity‑assessment obligations (Article 43)** – Depending on the category of the high‑risk system (Annex III), the provider must follow either an internal control procedure (Annex VI) or a notified‑body procedure (Annex VII), and must repeat the assessment after any substantial modification (43 (4)).  \n\n* **Distributor/Importer/Third‑party obligations (Article 25)** – Any distributor, importer, deployer or other third‑party that places a high‑risk AI system on the market or puts it into service is treated as a provider and must comply with the provider obligations of Article 16 (25 (1)).\n\nThese combined requirements constitute the full set of obligations that apply to high‑risk AI systems under the EU AI Act.",
+    "strategy": "hybrid",
+    "trace": {
+      "route": {
+        "strategy": "hybrid",
+        "manual": false,
+        "tokens": {
+          "prompt": 260,
+          "completion": 15,
+          "total": 275
+        },
+        "latency": 0.2444775104522705
+      },
+      "retrieve": {
+        "strategy": "hybrid",
+        "latency": 1.0956387519836426,
+        "n": 12,
+        "context_chars": 8588,
+        "units": [
+          {
+            "citation": "Recital 66",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 66",
+            "snippet": "Requirements should apply to high-risk AI systems as regards risk management, the quality and relevance of data sets used, technical documentation and record-keeping, transparency and the provision of"
+          },
+          {
+            "citation": "Recital 26",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 26",
+            "snippet": "In order to introduce a proportionate and effective set of binding rules for AI systems, a clearly defined risk-based approach should be followed. That approach should tailor the type and content of s"
+          },
+          {
+            "citation": "Article 16",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 16",
+            "snippet": "Providers of high-risk AI systems shall: (a) ensure that their high-risk AI systems are compliant with the requirements set out in Section 2; (b) indicate on the high-risk AI system or, where that is "
+          },
+          {
+            "citation": "Article 26(1)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 26",
+            "snippet": "Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use such systems in accordance with the instructions for use accompanying the systems, pur"
+          },
+          {
+            "citation": "Article 26(2)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 26",
+            "snippet": "Deployers shall assign human oversight to natural persons who have the necessary competence, training and authority, as well as the necessary support."
+          },
+          {
+            "citation": "Article 26(3)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 26",
+            "snippet": "The obligations set out in paragraphs 1 and 2, are without prejudice to other deployer obligations under Union or national law and to the deployer’s freedom to organise its own resources and activitie"
+          },
+          {
+            "citation": "Article 26(4)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 26",
+            "snippet": "Without prejudice to paragraphs 1 and 2, to the extent the deployer exercises control over the input data, that deployer shall ensure that input data is relevant and sufficiently representative in vie"
+          },
+          {
+            "citation": "Article 25(1)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 25(1)",
+            "snippet": "Any distributor, importer, deployer or other third-party shall be considered to be a provider of a high-risk AI system for the purposes of this Regulation and shall be subject to the obligations of th"
+          },
+          {
+            "citation": "Article 43(1)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 43",
+            "snippet": "For high-risk AI systems listed in point 1 of Annex III, where, in demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider has applied harmonised"
+          },
+          {
+            "citation": "Article 43(2)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 43",
+            "snippet": "For high-risk AI systems referred to in points 2 to 8 of Annex III, providers shall follow the conformity assessment procedure based on internal control as referred to in Annex VI, which does not prov"
+          },
+          {
+            "citation": "Article 43(3)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 43",
+            "snippet": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, the provider shall follow the relevant conformity assessment procedure as required under those l"
+          },
+          {
+            "citation": "Article 43(4)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 43",
+            "snippet": "High-risk AI systems that have already been subject to a conformity assessment procedure shall undergo a new conformity assessment procedure in the event of a substantial modification, regardless of w"
+          }
+        ]
+      },
+      "generate": {
+        "tokens": {
+          "prompt": 1912,
+          "completion": 667,
+          "total": 2579
+        },
+        "latency": 3.745368003845215,
+        "context_chars": 8793,
+        "context": "[Recital 66] Requirements should apply to high-risk AI systems as regards risk management, the quality and relevance of data sets used, technical documentation and record-keeping, transparency and the provision of information to deployers, human oversight, and robustness, accuracy and cybersecurity. Those requirements are necessary to effectively mitigate the risks for health, safety and fundamental rights. As no other less trade restrictive measures are reasonably available those requirements are not unjustified restrictions to trade.\n\n[Recital 26] In order to introduce a proportionate and effective set of binding rules for AI systems, a clearly defined risk-based approach should be followed. That approach should tailor the type and content of such rules to the intensity and scope of the risks that AI systems can generate. It is therefore necessary to prohibit certain unacceptable AI practices, to lay down requirements for high-risk AI systems and obligations for the relevant operators, and to lay down transparency obligations for certain AI systems.\n\n[Article 16] Providers of high-risk AI systems shall:\n(a) ensure that their high-risk AI systems are compliant with the requirements set out in Section 2;\n(b) indicate on the high-risk AI system or, where that is not possible, on its packaging or its accompanying documentation, as applicable, their name, registered trade name or registered trade mark, the address at which they can be contacted;\n(c) have a quality management system in place which complies with Article 17;\n(d) keep the documentation referred to in Article 18;\n(e) when under their control, keep the logs automatically generated by their high-risk AI systems as referred to in Article 19;\n(f) ensure that the high-risk AI system undergoes the relevant conformity assessment procedure as referred to in Article 43, prior to its being placed on the market or put into service;\n(g) draw up an EU declaration of conformity in accordance with Article 47;\n(h) affix the CE marking to the high-risk AI system or, where that is not possible, on its packaging or its accompanying documentation, to indicate conformity with this Regulation, in accordance with Article 48;\n(i) comply with the registration obligations referred to in Article 49(1);\n(j) take the necessary corrective actions and provide information as required in Article 20;\n(k) upon a reasoned request of a national competent authority, demonstrate the conformity of the high-risk AI system with the requirements set out in Section 2;\n(l) ensure that the high-risk AI system complies with accessibility requirements in accordance with Directives (EU) 2016/2102 and (EU) 2019/882.\n\n[Article 26(1)] Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use such systems in accordance with the instructions for use accompanying the systems, pursuant to paragraphs 3 and 6.\n\n[Article 26(2)] Deployers shall assign human oversight to natural persons who have the necessary competence, training and authority, as well as the necessary support.\n\n[Article 26(3)] The obligations set out in paragraphs 1 and 2, are without prejudice to other deployer obligations under Union or national law and to the deployer’s freedom to organise its own resources and activities for the purpose of implementing the human oversight measures indicated by the provider.\n\n[Article 26(4)] Without prejudice to paragraphs 1 and 2, to the extent the deployer exercises control over the input data, that deployer shall ensure that input data is relevant and sufficiently representative in view of the intended purpose of the high-risk AI system.\n\n[Article 25(1)] Any distributor, importer, deployer or other third-party shall be considered to be a provider of a high-risk AI system for the purposes of this Regulation and shall be subject to the obligations of the provider under Article 16, in any of the following circumstances:\n(a) they put their name or trademark on a high-risk AI system already placed on the market or put into service, without prejudice to contractual arrangements stipulating that the obligations are otherwise allocated;\n(b) they make a substantial modification to a high-risk AI system that has already been placed on the market or has already been put into service in such a way that it remains a high-risk AI system pursuant to Article 6;\n(c) they modify the intended purpose of an AI system, including a general-purpose AI system, which has not been classified as high-risk and has already been placed on the market or put into service in such a way that the AI system concerned becomes a high-risk AI system in accordance with Article 6.\n\n[Article 43(1)] For high-risk AI systems listed in point 1 of Annex III, where, in demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider has applied harmonised standards referred to in Article 40, or, where applicable, common specifications referred to in Article 41, the provider shall opt for one of the following conformity assessment procedures based on:\n(a) the internal control referred to in Annex VI; or\n(b) the assessment of the quality management system and the assessment of the technical documentation, with the involvement of a notified body, referred to in Annex VII.\nIn demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider shall follow the conformity assessment procedure set out in Annex VII where:\n(a) harmonised standards referred to in Article 40 do not exist, and common specifications referred to in Article 41 are not available;\n(b) the provider has not applied, or has applied only part of, the harmonised standard;\n(c) the common specifications referred to in point (a) exist, but the provider has not applied them;\n(d) one or more of the harmonised standards referred to in point (a) has been published with a restriction, and only on the part of the standard that was restricted.\nFor the purposes of the conformity assessment procedure referred to in Annex VII, the provider may choose any of the notified bodies. However, where the high-risk AI system is intended to be put into service by law enforcement, immigration or asylum authorities or by Union institutions, bodies, offices or agencies, the market surveillance authority referred to in Article 74(8) or (9), as applicable, shall act as a notified body.\n\n[Article 43(2)] For high-risk AI systems referred to in points 2 to 8 of Annex III, providers shall follow the conformity assessment procedure based on internal control as referred to in Annex VI, which does not provide for the involvement of a notified body.\n\n[Article 43(3)] For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, the provider shall follow the relevant conformity assessment procedure as required under those legal acts. The requirements set out in Section 2 of this Chapter shall apply to those high-risk AI systems and shall be part of that assessment. Points 4.3., 4.4., 4.5. and the fifth paragraph of point 4.6 of Annex VII shall also apply.\nFor the purposes of that assessment, notified bodies which have been notified under those legal acts shall be entitled to control the conformity of the high-risk AI systems with the requirements set out in Section 2, provided that the compliance of those notified bodies with requirements laid down in Article 31(4), (5), (10) and (11) has been assessed in the context of the notification procedure under those legal acts.\nWhere a legal act listed in Section A of Annex I enables the product manufacturer to opt out from a third-party conformity assessment, provided that that manufacturer has applied all harmonised standards covering all the relevant requirements, that manufacturer may use that option only if it has also applied harmonised standards or, where applicable, common specifications referred to in Article 41, covering all requirements set out in Section 2 of this Chapter.\n\n[Article 43(4)] High-risk AI systems that have already been subject to a conformity assessment procedure shall undergo a new conformity assessment procedure in the event of a substantial modification, regardless of whether the modified system is intended to be further distributed or continues to be used by the current deployer.\nFor high-risk AI systems that continue to learn after being placed on the market or put into service, changes to the high-risk AI system and its performance that have been pre-determined by the provider at the moment of the initial conformity assessment and are part of the information contained in the technical documentation referred to in point 2(f) of Annex IV, shall not constitute a substantial modification."
+      },
+      "total_latency": 5.122831583023071
+    },
+    "gen_model": "openai/gpt-oss-120b",
+    "router_model": "openai/gpt-oss-20b",
+    "generated_at": "2026-09-15"
+  },
+  {
+    "query": "What makes an AI system high-risk?",
+    "answer": "An AI system is classified as **high‑risk** when its intended use meets one of the following conditions set out in the Act:\n\n1. **Safety‑component or product criterion** – The system is intended to be used as a safety component of a product, or the system itself is a product, that is covered by the Union harmonisation legislation listed in Annex I, **and** that product (or the AI‑product itself) must undergo a third‑party conformity assessment under that legislation【Article 6(1)】.  \n\n2. **Listed‑area criterion** – The system falls within one of the specific application areas enumerated in Annex III (e.g., remote biometric identification, critical‑infrastructure safety components, certain education, employment, law‑enforcement, etc.)【Article 6(2)】.  \n\n3. **Fundamental‑rights/health‑and‑safety risk criterion** – For stand‑alone AI systems (those that are not safety components of products), the system is deemed high‑risk if, **in light of its intended purpose**, it poses a **high risk of harm to health, safety or the fundamental rights of persons**, taking into account both the **severity** of the possible harm and the **probability** of its occurrence, and it is used in one of the pre‑defined high‑risk areas listed in the Regulation【Recital 52】.  \n\n4. **Derogation exception** – Even if an AI system is listed in Annex III, it is **not** considered high‑risk when the provider can demonstrate that it does **not** pose a significant risk to health, safety or fundamental rights (e.g., it performs only a narrow procedural task, improves a completed human activity, detects patterns without influencing decisions, or performs a preparatory task). However, profiling of natural persons always triggers the high‑risk classification【Article 6(3)】.  \n\nThus, an AI system becomes high‑risk when it either serves as a safety component of a regulated product requiring conformity assessment, belongs to a sector‑specific list of high‑risk applications, or—especially for stand‑alone systems—poses a high likelihood of serious harm to health, safety or fundamental rights in those sectors.",
+    "strategy": "hybrid",
+    "trace": {
+      "route": {
+        "strategy": "hybrid",
+        "manual": false,
+        "tokens": {
+          "prompt": 258,
+          "completion": 21,
+          "total": 279
+        },
+        "latency": 0.8441667556762695
+      },
+      "retrieve": {
+        "strategy": "hybrid",
+        "latency": 0.19602632522583008,
+        "n": 12,
+        "context_chars": 17894,
+        "units": [
+          {
+            "citation": "Article 15(4)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 15(4)",
+            "snippet": "High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates, in particular due t"
+          },
+          {
+            "citation": "Article 9(6)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 9(6)",
+            "snippet": "High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures. Testing shall ensure that high-risk AI systems perform consistently for "
+          },
+          {
+            "citation": "Recital 52",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 52",
+            "snippet": "As regards stand-alone AI systems, namely high-risk AI systems other than those that are safety components of products, or that are themselves products, it is appropriate to classify them as high-risk"
+          },
+          {
+            "citation": "Article 15(5)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 15(5)",
+            "snippet": "High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities. The technical solutions aiming t"
+          },
+          {
+            "citation": "Recital 66",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 66",
+            "snippet": "Requirements should apply to high-risk AI systems as regards risk management, the quality and relevance of data sets used, technical documentation and record-keeping, transparency and the provision of"
+          },
+          {
+            "citation": "Annex VIII",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Annex VIII",
+            "snippet": "Section A — Information to be submitted by providers of high-risk AI systems in accordance with Article 49(1) The following information shall be provided and thereafter kept up to date with regard to "
+          },
+          {
+            "citation": "Annex III",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Annex III",
+            "snippet": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas: 1.       Biometrics, in so far as their use is permitted under relevant Union or national law:   "
+          },
+          {
+            "citation": "Article 6(1)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 6",
+            "snippet": "Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system shall be considered to be high-risk whe"
+          },
+          {
+            "citation": "Article 6(2)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 6",
+            "snippet": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+          },
+          {
+            "citation": "Article 6(3)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 6",
+            "snippet": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rig"
+          },
+          {
+            "citation": "Article 6(4)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 6",
+            "snippet": "A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall b"
+          },
+          {
+            "citation": "Article 26(1)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 26",
+            "snippet": "Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use such systems in accordance with the instructions for use accompanying the systems, pur"
+          }
+        ]
+      },
+      "generate": {
+        "tokens": {
+          "prompt": 2138,
+          "completion": 506,
+          "total": 2644
+        },
+        "latency": 1.3841853141784668,
+        "context_chars": 10085,
+        "context": "[Article 15(4)] High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates, in particular due to their interaction with natural persons or other systems. Technical and organisational measures shall be taken in this regard.\nThe robustness of high-risk AI systems may be achieved through technical redundancy solutions, which may include backup or fail-safe plans.\nHigh-risk AI systems that continue to learn after being placed on the market or put into service shall be developed in such a way as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops), and as to ensure that any such feedback loops are duly addressed with appropriate mitigation measures.\n\n[Article 9(6)] High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures. Testing shall ensure that high-risk AI systems perform consistently for their intended purpose and that they are in compliance with the requirements set out in this Section.\n\n[Recital 52] As regards stand-alone AI systems, namely high-risk AI systems other than those that are safety components of products, or that are themselves products, it is appropriate to classify them as high-risk if, in light of their intended purpose, they pose a high risk of harm to the health and safety or the fundamental rights of persons, taking into account both the severity of the possible harm and its probability of occurrence and they are used in a number of specifically pre-defined areas specified in this Regulation. The identification of those systems is based on the same methodology and criteria envisaged also for any future amendments of the list of high-risk AI systems that the Commission should be empowered to adopt, via delegated acts, to take into account the rapid pace of technological development, as well as the potential changes in the use of AI systems.\n\n[Article 15(5)] High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities.\nThe technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and the risks.\nThe technical solutions to address AI specific vulnerabilities shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set (data poisoning), or pre-trained components used in training (model poisoning), inputs designed to cause the AI model to make a mistake (adversarial examples or model evasion), confidentiality attacks or model flaws.\n\n[Recital 66] Requirements should apply to high-risk AI systems as regards risk management, the quality and relevance of data sets used, technical documentation and record-keeping, transparency and the provision of information to deployers, human oversight, and robustness, accuracy and cybersecurity. Those requirements are necessary to effectively mitigate the risks for health, safety and fundamental rights. As no other less trade restrictive measures are reasonably available those requirements are not unjustified restrictions to trade.\n\n[Annex VIII] Section A — Information to be submitted by providers of high-risk AI systems in accordance with Article 49(1)\nThe following information shall be provided and thereafter kept up to date with regard to high-risk AI systems to be registered in accordance with Article 49(1):\n1. \n \n \n The name, address and contact details of the provider;\n2. \n \n \n Where submission of information is carried out by another person on behalf of the provider, the name, address and contact details of that person;\n3. \n \n \n The name, address and contact details of the authorised representative, where applicable;\n4. \n \n \n The AI system trade name and any additional unambiguous reference allowing the identification and traceability of the AI system;\n5. \n \n \n A description of the intended purpose of the AI system and of the components and functions supported through this AI system;\n6. \n \n \n A basic and concise description of the information used by the system (data, inputs) and its operating logic;\n7. \n \n \n The status of the AI system (on the market, or in service; no longer placed on the market/in service, recalled);\n8. \n \n \n The type, number and expiry date of the certificate issued by the notified body and the name or identification number of that notified body, where applicable;\n9. \n \n \n A scanned copy of the certificate referred to in point 8, where applicable;\n10. \n \n \n Any Member States in which the AI system has been placed on the market, put into service or made available in the Union;\n11. \n \n \n A copy of the EU declaration of conformity referred to in Article 47;\n12. \n \n \n Electronic instructions for use; this information shall not be provided for high-risk AI systems in the areas of law enforcement or migration, asylum and border control management referred to in Annex III, points 1, 6 and 7;\n13. \n \n \n A URL for additional information (optional).\nSection B — Information to be submitted by providers of high-risk AI systems in accordance with Article 49(2)\nThe following information shall b\n\n[Annex III] High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:\n1. \n \n \n Biometrics, in so far as their use is permitted under relevant Union or national law: \n \n \n \n \n \n \n (a) \n \n \n remote biometric identification systems. \n This shall not include AI systems intended to be used for biometric verification the sole purpose of which is to confirm that a specific natural person is the person he or she claims to be; \n \n \n \n \n \n \n \n \n \n \n (b) \n \n \n AI systems intended to be used for biometric categorisation, according to sensitive or protected attributes or characteristics based on the inference of those attributes or characteristics; \n \n \n \n \n \n \n \n \n \n \n (c) \n \n \n AI systems intended to be used for emotion recognition.\n2. \n \n \n Critical infrastructure: AI systems intended to be used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity.\n3. \n \n \n Education and vocational training: \n \n \n \n \n \n \n (a) \n \n \n AI systems intended to be used to determine access or admission or to assign natural persons to educational and vocational training institutions at all levels; \n \n \n \n \n \n \n \n \n \n \n (b) \n \n \n AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels; \n \n \n \n \n \n \n \n \n \n \n (c) \n \n \n AI systems intended to be used for the purpose of assessing the appropriate level of education that an individual will receive or will be able to access, in the context of or within educational and vocational training institutions at all levels; \n \n \n \n \n \n \n \n \n \n \n (d) \n \n \n AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels.\n4. \n \n \n Employment, worke\n\n[Article 6(1)] Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:\n(a) the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I;\n(b) the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a product, is required to undergo a third-party conformity assessment, with a view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex I.\n\n[Article 6(2)] In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.\n\n[Article 6(3)] By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.\nThe first subparagraph shall apply where any of the following conditions is fulfilled:\n(a) the AI system is intended to perform a narrow procedural task;\n(b) the AI system is intended to improve the result of a previously completed human activity;\n(c) the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or\n(d) the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III.\nNotwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.\n\n[Article 6(4)] A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall be subject to the registration obligation set out in Article 49(2). Upon request of national competent authorities, the provider shall provide the documentation of the assessment.\n\n[Article 26(1)] Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use such systems in accordance with the instructions for use accompanying the systems, pursuant to paragraphs 3 and 6."
+      },
+      "total_latency": 2.4592509269714355
+    },
+    "gen_model": "openai/gpt-oss-120b",
+    "router_model": "openai/gpt-oss-20b",
+    "generated_at": "2026-09-15"
+  },
+  {
+    "query": "Which AI practices are prohibited?",
+    "answer": "The EU AI Act expressly bans the following AI practices:\n\n1. **Subliminal or manipulative techniques** – AI systems that use subliminal, purposefully manipulative or deceptive techniques to materially distort a person’s or group’s behaviour, impairing their ability to make an informed decision and causing or likely causing significant harm (Article 5(1)(a)).\n\n2. **Exploitation of vulnerabilities** – AI systems that exploit vulnerabilities of a natural person or a specific group (e.g., due to age, disability, or a particular social or economic situation) with the aim or effect of materially distorting their behaviour and causing or likely causing significant harm (Article 5(1)(b)).\n\n3. **Social‑scoring based on behaviour or personality** – AI systems that evaluate or classify natural persons or groups over time based on social behaviour or inferred/predicted personal or personality characteristics, where the resulting social score leads to:\n   - (i) detrimental or unfavourable treatment in social contexts unrelated to the original data context, or  \n   - (ii) detrimental or unfavourable treatment that is unjustified or disproportionate to the behaviour or its gravity (Article 5(1)(c)).\n\n4. **Use of AI for the specific purpose described in point (d)** – The text of point (d) is truncated in the excerpt, but it is listed as a prohibited practice under Article 5(1).  \n\nThese four categories constitute the AI practices that are prohibited under the Act.",
+    "strategy": "hybrid",
+    "trace": {
+      "route": {
+        "strategy": "hybrid",
+        "manual": false,
+        "tokens": {
+          "prompt": 256,
+          "completion": 26,
+          "total": 282
+        },
+        "latency": 0.2606017589569092
+      },
+      "retrieve": {
+        "strategy": "hybrid",
+        "latency": 0.1339735984802246,
+        "n": 7,
+        "context_chars": 10419,
+        "units": [
+          {
+            "citation": "Article 5(1)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 5(1)",
+            "snippet": "The following AI practices shall be prohibited: (a) the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or"
+          },
+          {
+            "citation": "Article 5(2)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 5",
+            "snippet": "The use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagrap"
+          },
+          {
+            "citation": "Article 5(3)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 5",
+            "snippet": "For the purposes of paragraph 1, first subparagraph, point (h) and paragraph 2, each use for the purposes of law enforcement of a ‘real-time’ remote biometric identification system in publicly accessi"
+          },
+          {
+            "citation": "Article 5(4)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 5",
+            "snippet": "Without prejudice to paragraph 3, each use of a ‘real-time’ remote biometric identification system in publicly accessible spaces for law enforcement purposes shall be notified to the relevant market s"
+          },
+          {
+            "citation": "Recital 45",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 45",
+            "snippet": "Practices that are prohibited by Union law, including data protection law, non-discrimination law, consumer protection law, and competition law, should not be affected by this Regulation."
+          },
+          {
+            "citation": "Recital 28",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 28",
+            "snippet": "Aside from the many beneficial uses of AI, it can also be misused and provide novel and powerful tools for manipulative, exploitative and social control practices. Such practices are particularly harm"
+          },
+          {
+            "citation": "Annex II",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Annex II",
+            "snippet": "Criminal offences referred to in Article 5(1), first subparagraph, point (h)(iii): —       terrorism, —       trafficking in human beings, —       sexual exploitation of children, and child pornograph"
+          }
+        ]
+      },
+      "generate": {
+        "tokens": {
+          "prompt": 1643,
+          "completion": 339,
+          "total": 1982
+        },
+        "latency": 4.253753185272217,
+        "context_chars": 7703,
+        "context": "[Article 5(1)] The following AI practices shall be prohibited:\n(a) the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or purposefully manipulative or deceptive techniques, with the objective, or the effect of materially distorting the behaviour of a person or a group of persons by appreciably impairing their ability to make an informed decision, thereby causing them to take a decision that they would not have otherwise taken in a manner that causes or is reasonably likely to cause that person, another person or group of persons significant harm;\n(b) the placing on the market, the putting into service or the use of an AI system that exploits any of the vulnerabilities of a natural person or a specific group of persons due to their age, disability or a specific social or economic situation, with the objective, or the effect, of materially distorting the behaviour of that person or a person belonging to that group in a manner that causes or is reasonably likely to cause that person or another person significant harm;\n(c) the placing on the market, the putting into service or the use of AI systems for the evaluation or classification of natural persons or groups of persons over a certain period of time based on their social behaviour or known, inferred or predicted personal or personality characteristics, with the social score leading to either or both of the following: \n \n \n \n \n \n \n (i) \n \n \n detrimental or unfavourable treatment of certain natural persons or groups of persons in social contexts that are unrelated to the contexts in which the data was originally generated or collected; \n \n \n \n \n \n \n \n \n \n \n (ii) \n \n \n detrimental or unfavourable treatment of certain natural persons or groups of persons that is unjustified or disproportionate to their social behaviour or its gravity;\n(d) the placing on the market, the putting into service for this specific purpose, or the use of an AI system\n\n[Article 5(2)] The use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), shall be deployed for the purposes set out in that point only to confirm the identity of the specifically targeted individual, and it shall take into account the following elements:\n(a) the nature of the situation giving rise to the possible use, in particular the seriousness, probability and scale of the harm that would be caused if the system were not used;\n(b) the consequences of the use of the system for the rights and freedoms of all persons concerned, in particular the seriousness, probability and scale of those consequences.\nIn addition, the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), of this Article shall comply with necessary and proportionate safeguards and conditions in relation to the use in accordance with the national law authorising the use thereof, in particular as regards the temporal, geographic and personal limitations. The use of the ‘real-time’ remote biometric identification system in publicly accessible spaces shall be authorised only if the law enforcement authority has completed a fundamental rights impact assessment as provided for in Article 27 and has registered the system in the EU database according to Article 49. However, in duly justified cases of urgency, the use of such systems may be commenced without the registration in the EU database, provided that such registration is completed without undue delay.\n\n[Article 5(3)] For the purposes of paragraph 1, first subparagraph, point (h) and paragraph 2, each use for the purposes of law enforcement of a ‘real-time’ remote biometric identification system in publicly accessible spaces shall be subject to a prior authorisation granted by a judicial authority or an independent administrative authority whose decision is binding of the Member State in which the use is to take place, issued upon a reasoned request and in accordance with the detailed rules of national law referred to in paragraph 5. However, in a duly justified situation of urgency, the use of such system may be commenced without an authorisation provided that such authorisation is requested without undue delay, at the latest within 24 hours. If such authorisation is rejected, the use shall be stopped with immediate effect and all the data, as well as the results and outputs of that use shall be immediately discarded and deleted.\nThe competent judicial authority or an independent administrative authority whose decision is binding shall grant the authorisation only where it is satisfied, on the basis of objective evidence or clear indications presented to it, that the use of the ‘real-time’ remote biometric identification system concerned is necessary for, and proportionate to, achieving one of the objectives specified in paragraph 1, first subparagraph, point (h), as identified in the request and, in particular, remains limited to what is strictly necessary concerning the period of time as well as the geographic and personal scope. In deciding on the request, that authority shall take into account the elements referred to in paragraph 2. No decision that produces an adverse legal effect on a person may be taken based solely on the output of the ‘real-time’ remote biometric identification system.\n\n[Article 5(4)] Without prejudice to paragraph 3, each use of a ‘real-time’ remote biometric identification system in publicly accessible spaces for law enforcement purposes shall be notified to the relevant market surveillance authority and the national data protection authority in accordance with the national rules referred to in paragraph 5. The notification shall, as a minimum, contain the information specified under paragraph 6 and shall not include sensitive operational data.\n\n[Recital 45] Practices that are prohibited by Union law, including data protection law, non-discrimination law, consumer protection law, and competition law, should not be affected by this Regulation.\n\n[Recital 28] Aside from the many beneficial uses of AI, it can also be misused and provide novel and powerful tools for manipulative, exploitative and social control practices. Such practices are particularly harmful and abusive and should be prohibited because they contradict Union values of respect for human dignity, freedom, equality, democracy and the rule of law and fundamental rights enshrined in the Charter, including the right to non-discrimination, to data protection and to privacy and the rights of the child.\n\n[Annex II] Criminal offences referred to in Article 5(1), first subparagraph, point (h)(iii):\n— \n \n \n terrorism,\n— \n \n \n trafficking in human beings,\n— \n \n \n sexual exploitation of children, and child pornography,\n— \n \n \n illicit trafficking in narcotic drugs or psychotropic substances,\n— \n \n \n illicit trafficking in weapons, munitions or explosives,\n— \n \n \n murder, grievous bodily injury,\n— \n \n \n illicit trade in human organs or tissue,\n— \n \n \n illicit trafficking in nuclear or radioactive materials,\n— \n \n \n kidnapping, illegal restraint or hostage-taking,\n— \n \n \n crimes within the jurisdiction of the International Criminal Court,\n— \n \n \n unlawful seizure of aircraft or ships,\n— \n \n \n rape,\n— \n \n \n environmental crime,\n— \n \n \n organised or armed robbery,\n— \n \n \n sabotage,\n— \n \n \n participation in a criminal organisation involved in one or more of the offences listed above."
+      },
+      "total_latency": 4.6826817989349365
+    },
+    "gen_model": "openai/gpt-oss-120b",
+    "router_model": "openai/gpt-oss-20b",
+    "generated_at": "2026-09-15"
+  },
+  {
+    "query": "What are the maximum fines under the AI Act?",
+    "answer": "The AI Act sets several different maximum administrative‑fine levels, depending on the type of breach:\n\n* **Prohibited AI practices (Article 5)** – non‑compliance is punishable by fines of up to **EUR 35 000 000 or, for an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher** (Article 99(3)).\n\n* **Other infringements that are not covered by the prohibition in Article 5** – fines of up to **EUR 750 000** (Article 100(3)).\n\n* **Infringements of obligations for operators, notified bodies, providers, importers, distributors, deployers, etc. (Article 99(4))** – fines of up to **EUR 15 000 000 or, for an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher**.\n\n* **Violations by providers of general‑purpose AI models (Article 101(1))** – fines of up to **EUR 15 000 000 or, for an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher**.",
+    "strategy": "hybrid",
+    "trace": {
+      "route": {
+        "strategy": "hybrid",
+        "manual": false,
+        "tokens": {
+          "prompt": 260,
+          "completion": 26,
+          "total": 286
+        },
+        "latency": 0.3356020450592041
+      },
+      "retrieve": {
+        "strategy": "hybrid",
+        "latency": 0.18201661109924316,
+        "n": 12,
+        "context_chars": 11327,
+        "units": [
+          {
+            "citation": "Article 80(4)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 80(4)",
+            "snippet": "The provider shall ensure that all necessary action is taken to bring the AI system into compliance with the requirements and obligations laid down in this Regulation. Where the provider of an AI syst"
+          },
+          {
+            "citation": "Recital 169",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 169",
+            "snippet": "Compliance with the obligations on providers of general-purpose AI models imposed under this Regulation should be enforceable, inter alia, by means of fines. To that end, appropriate levels of fines s"
+          },
+          {
+            "citation": "Article 99(3)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 99(3)",
+            "snippet": "Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of it"
+          },
+          {
+            "citation": "Article 101(1)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 101(1)",
+            "snippet": "The Commission may impose on providers of general-purpose AI models fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000, whichever is hig"
+          },
+          {
+            "citation": "Recital 179",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 179",
+            "snippet": "This Regulation should apply from 2 August 2026. However, taking into account the unacceptable risk associated with the use of AI in certain ways, the prohibitions as well as the general provisions of"
+          },
+          {
+            "citation": "Article 101(4)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 101(4)",
+            "snippet": "Information on fines imposed under this Article shall also be communicated to the Board as appropriate."
+          },
+          {
+            "citation": "Article 68(1)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 68(1)",
+            "snippet": "The Commission shall, by means of an implementing act, make provisions on the establishment of a scientific panel of independent experts (the ‘scientific panel’) intended to support the enforcement ac"
+          },
+          {
+            "citation": "Article 100(3)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 100(3)",
+            "snippet": "The non-compliance of the AI system with any requirements or obligations under this Regulation, other than those laid down in Article 5, shall be subject to administrative fines of up to EUR 750 000."
+          },
+          {
+            "citation": "Article 99(1)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 99",
+            "snippet": "In accordance with the terms and conditions laid down in this Regulation, Member States shall lay down the rules on penalties and other enforcement measures, which may also include warnings and non-mo"
+          },
+          {
+            "citation": "Article 99(2)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 99",
+            "snippet": "The Member States shall, without delay and at the latest by the date of entry into application, notify the Commission of the rules on penalties and of other enforcement measures referred to in paragra"
+          },
+          {
+            "citation": "Article 99(4)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 99",
+            "snippet": "Non-compliance with any of the following provisions related to operators or notified bodies, other than those laid down in Articles 5, shall be subject to administrative fines of up to EUR 15 000 000 "
+          },
+          {
+            "citation": "Article 5(1)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 5",
+            "snippet": "The following AI practices shall be prohibited: (a) the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or"
+          }
+        ]
+      },
+      "generate": {
+        "tokens": {
+          "prompt": 1865,
+          "completion": 353,
+          "total": 2218
+        },
+        "latency": 15.701930046081543,
+        "context_chars": 8714,
+        "context": "[Article 80(4)] The provider shall ensure that all necessary action is taken to bring the AI system into compliance with the requirements and obligations laid down in this Regulation. Where the provider of an AI system concerned does not bring the AI system into compliance with those requirements and obligations within the period referred to in paragraph 2 of this Article, the provider shall be subject to fines in accordance with Article 99.\n\n[Recital 169] Compliance with the obligations on providers of general-purpose AI models imposed under this Regulation should be enforceable, inter alia, by means of fines. To that end, appropriate levels of fines should also be laid down for infringement of those obligations, including the failure to comply with measures requested by the Commission in accordance with this Regulation, subject to appropriate limitation periods in accordance with the principle of proportionality. All decisions taken by the Commission under this Regulation are subject to review by the Court of Justice of the European Union in accordance with the TFEU, including the unlimited jurisdiction of the Court of Justice with regard to penalties pursuant to Article 261 TFEU.\n\n[Article 99(3)] Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.\n\n[Article 101(1)] The Commission may impose on providers of general-purpose AI models fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000, whichever is higher., when the Commission finds that the provider intentionally or negligently:\n(a) infringed the relevant provisions of this Regulation;\n(b) failed to comply with a request for a document or for information pursuant to Article 91, or supplied incorrect, incomplete or misleading information;\n(c) failed to comply with a measure requested under Article 93;\n(d) failed to make available to the Commission access to the general-purpose AI model or general-purpose AI model with systemic risk with a view to conducting an evaluation pursuant to Article 92.\nIn fixing the amount of the fine or periodic penalty payment, regard shall be had to the nature, gravity and duration of the infringement, taking due account of the principles of proportionality and appropriateness. The Commission shall also into account commitments made in accordance with Article 93(3) or made in relevant codes of practice in accordance with Article 56.\n\n[Recital 179] This Regulation should apply from 2 August 2026. However, taking into account the unacceptable risk associated with the use of AI in certain ways, the prohibitions as well as the general provisions of this Regulation should already apply from 2 February 2025. While the full effect of those prohibitions follows with the establishment of the governance and enforcement of this Regulation, anticipating the application of the prohibitions is important to take account of unacceptable risks and to have an effect on other procedures, such as in civil law. Moreover, the infrastructure related to the governance and the conformity assessment system should be operational before 2 August 2026, therefore the provisions on notified bodies and governance structure should apply from 2 August 2025. Given the rapid pace of technological advancements and adoption of general-purpose AI models, obligations for providers of general-purpose AI models should apply from 2 August 2025. Codes of practice should be ready by 2 May 2025 in view of enabling providers to demonstrate compliance on time. The AI Office should ensure that classification rules and procedures are up to date in light of technological developments. In addition, Member States should lay down and notify to the Commission the rules on penalties, including administrative fines, and ensure that they are properly and effectively implemented by the date of application of this Regulation. Therefore the provisions on penalties should apply from 2 August 2025.\n\n[Article 101(4)] Information on fines imposed under this Article shall also be communicated to the Board as appropriate.\n\n[Article 68(1)] The Commission shall, by means of an implementing act, make provisions on the establishment of a scientific panel of independent experts (the ‘scientific panel’) intended to support the enforcement activities under this Regulation. That implementing act shall be adopted in accordance with the examination procedure referred to in Article 98(2).\n\n[Article 100(3)] The non-compliance of the AI system with any requirements or obligations under this Regulation, other than those laid down in Article 5, shall be subject to administrative fines of up to EUR 750 000.\n\n[Article 99(1)] In accordance with the terms and conditions laid down in this Regulation, Member States shall lay down the rules on penalties and other enforcement measures, which may also include warnings and non-monetary measures, applicable to infringements of this Regulation by operators, and shall take all measures necessary to ensure that they are properly and effectively implemented, thereby taking into account the guidelines issued by the Commission pursuant to Article 96. The penalties provided for shall be effective, proportionate and dissuasive. They shall take into account the interests of SMEs, including start-ups, and their economic viability.\n\n[Article 99(2)] The Member States shall, without delay and at the latest by the date of entry into application, notify the Commission of the rules on penalties and of other enforcement measures referred to in paragraph 1, and shall notify it, without delay, of any subsequent amendment to them.\n\n[Article 99(4)] Non-compliance with any of the following provisions related to operators or notified bodies, other than those laid down in Articles 5, shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher:\n(a) obligations of providers pursuant to Article 16;\n(b) obligations of authorised representatives pursuant to Article 22;\n(c) obligations of importers pursuant to Article 23;\n(d) obligations of distributors pursuant to Article 24;\n(e) obligations of deployers pursuant to Article 26;\n(f) requirements and obligations of notified bodies pursuant to Article 31, Article 33(1), (3) and (4) or Article 34;\n(g) transparency obligations for providers and deployers pursuant to Article 50.\n\n[Article 5(1)] The following AI practices shall be prohibited:\n(a) the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or purposefully manipulative or deceptive techniques, with the objective, or the effect of materially distorting the behaviour of a person or a group of persons by appreciably impairing their ability to make an informed decision, thereby causing them to take a decision that they would not have otherwise taken in a manner that causes or is reasonably likely to cause that person, another person or group of persons significant harm;\n(b) the placing on the market, the putting into service or the use of an AI system that exploits any of the vulnerabilities of a natural person or a specific group of persons due to their age, disability or a specific social or economic situation, with the objective, or the effect, of materially distorting the behaviour of that person or a person belonging to that group in a manner that causes or is reasonably likely to cause that person or another person significant harm;\n(c) the placing on the market, the putting into service or the use of AI systems for the evaluation or classification of natural persons or groups of persons over a certain period of time based on their social behaviour or known, inferred or predicted personal or personality characteristics, with the social score leading to either or both of the following: \n \n \n \n \n \n \n (i) \n \n \n detrimental or unfavourable treatment of certain natural persons or groups of persons in social contexts that are unrelated to the contexts in which the data was originally generated or collected; \n \n \n \n \n \n \n \n \n \n \n (ii) \n \n \n detrimental or unfavourable treatment of certain natural persons or groups of persons that is unjustified or disproportionate to their social behaviour or its gravity;\n(d) the placing on the market, the putting into service for this specific purpose, or the use of an AI system"
+      },
+      "total_latency": 16.255378484725952
+    },
+    "gen_model": "openai/gpt-oss-120b",
+    "router_model": "openai/gpt-oss-20b",
+    "generated_at": "2026-09-15"
+  },
+  {
+    "query": "When do the rules start to apply?",
+    "answer": "The Regulation does not become fully applicable on a single date; different parts take effect at different times:\n\n* **Overall entry into force** – the Regulation enters into force 20 days after its publication in the Official Journal (Article 113).  \n* **General application to the Union** – the rules for placing AI systems on the market, putting them into service and using them apply from **2 August 2026** (Article 113; Recital 179).  \n\n**Staggered start‑dates for specific provisions**\n\n| Provision | Date it starts to apply |\n|-----------|------------------------|\n| Chapters I and II (including the basic prohibitions) | **2 February 2025** (Article 113) |\n| Chapter III Section 4, Chapter V, Chapter VII, Chapter XII and Article 78 (except Article 101) | **2 August 2025** (Article 113) |\n| Obligations for providers of general‑purpose AI models | **2 August 2025** (Recital 179) |\n| Provisions on notified bodies and the governance structure (infrastructure for conformity assessment) | **2 August 2025** (Recital 179) |\n| Rules on penalties (Member‑State rules on fines and other enforcement measures) | **2 August 2025** (Recital 179) |\n| Codes of practice (must be ready) | **by 2 May 2025** (Article 56(9); Recital 179) |\n| High‑risk AI system obligations in Article 6(1) | **2 August 2027** (Article 113) |\n\nThus, the Regulation’s **full set of rules** becomes applicable on **2 August 2026**, but many key provisions—especially the prohibitions, governance, penalties and obligations for general‑purpose AI models—take effect earlier, beginning as early as **2 February 2025**.",
+    "strategy": "hybrid",
+    "trace": {
+      "route": {
+        "strategy": "hybrid",
+        "manual": false,
+        "tokens": {
+          "prompt": 258,
+          "completion": 41,
+          "total": 299
+        },
+        "latency": 0.34278035163879395
+      },
+      "retrieve": {
+        "strategy": "hybrid",
+        "latency": 0.21812820434570312,
+        "n": 12,
+        "context_chars": 10410,
+        "units": [
+          {
+            "citation": "Recital 179",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 179",
+            "snippet": "This Regulation should apply from 2 August 2026. However, taking into account the unacceptable risk associated with the use of AI in certain ways, the prohibitions as well as the general provisions of"
+          },
+          {
+            "citation": "Article 113",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 113",
+            "snippet": "This Regulation shall enter into force on the twentieth day following that of its publication in the  Official Journal of the European Union . It shall apply from 2 August 2026. However: (a) Chapters "
+          },
+          {
+            "citation": "Article 56(9)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 56(9)",
+            "snippet": "Codes of practice shall be ready at the latest by 2 May 2025. The AI Office shall take the necessary steps, including inviting providers pursuant to paragraph 7. If, by 2 August 2025, a code of practi"
+          },
+          {
+            "citation": "Recital 175",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Recital 175",
+            "snippet": "In order to ensure uniform conditions for the implementation of this Regulation, implementing powers should be conferred on the Commission. Those powers should be exercised in accordance with Regulati"
+          },
+          {
+            "citation": "Article 58(2)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 58(2)",
+            "snippet": "The implementing acts referred to in paragraph 1 shall ensure: (a) that AI regulatory sandboxes are open to any applying provider or prospective provider of an AI system who fulfils eligibility and se"
+          },
+          {
+            "citation": "Article 1(2)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 1(2)",
+            "snippet": "This Regulation lays down: (a) harmonised rules for the placing on the market, the putting into service, and the use of AI systems in the Union; (b) prohibitions of certain AI practices; (c) specific "
+          },
+          {
+            "citation": "Article 99(1)",
+            "score": null,
+            "via_reference": false,
+            "from_seed": "Article 99(1)",
+            "snippet": "In accordance with the terms and conditions laid down in this Regulation, Member States shall lay down the rules on penalties and other enforcement measures, which may also include warnings and non-mo"
+          },
+          {
+            "citation": "Article 6(1)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 6",
+            "snippet": "Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system shall be considered to be high-risk whe"
+          },
+          {
+            "citation": "Article 6(2)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 6",
+            "snippet": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+          },
+          {
+            "citation": "Article 6(3)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 6",
+            "snippet": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rig"
+          },
+          {
+            "citation": "Article 6(4)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 6",
+            "snippet": "A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall b"
+          },
+          {
+            "citation": "Article 78(1)",
+            "score": null,
+            "via_reference": true,
+            "from_seed": "Article 78",
+            "snippet": "The Commission, market surveillance authorities and notified bodies and any other natural or legal person involved in the application of this Regulation shall, in accordance with Union or national law"
+          }
+        ]
+      },
+      "generate": {
+        "tokens": {
+          "prompt": 2039,
+          "completion": 472,
+          "total": 2511
+        },
+        "latency": 22.52956533432007,
+        "context_chars": 9675,
+        "context": "[Recital 179] This Regulation should apply from 2 August 2026. However, taking into account the unacceptable risk associated with the use of AI in certain ways, the prohibitions as well as the general provisions of this Regulation should already apply from 2 February 2025. While the full effect of those prohibitions follows with the establishment of the governance and enforcement of this Regulation, anticipating the application of the prohibitions is important to take account of unacceptable risks and to have an effect on other procedures, such as in civil law. Moreover, the infrastructure related to the governance and the conformity assessment system should be operational before 2 August 2026, therefore the provisions on notified bodies and governance structure should apply from 2 August 2025. Given the rapid pace of technological advancements and adoption of general-purpose AI models, obligations for providers of general-purpose AI models should apply from 2 August 2025. Codes of practice should be ready by 2 May 2025 in view of enabling providers to demonstrate compliance on time. The AI Office should ensure that classification rules and procedures are up to date in light of technological developments. In addition, Member States should lay down and notify to the Commission the rules on penalties, including administrative fines, and ensure that they are properly and effectively implemented by the date of application of this Regulation. Therefore the provisions on penalties should apply from 2 August 2025.\n\n[Article 113] This Regulation shall enter into force on the twentieth day following that of its publication in the  Official Journal of the European Union .\nIt shall apply from 2 August 2026.\nHowever:\n(a) Chapters I and II shall apply from 2 February 2025;\n(b) Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;\n(c) Article 6(1) and the corresponding obligations in this Regulation shall apply from 2 August 2027.\n\n[Article 56(9)] Codes of practice shall be ready at the latest by 2 May 2025. The AI Office shall take the necessary steps, including inviting providers pursuant to paragraph 7.\nIf, by 2 August 2025, a code of practice cannot be finalised, or if the AI Office deems it is not adequate following its assessment under paragraph 6 of this Article, the Commission may provide, by means of implementing acts, common rules for the implementation of the obligations provided for in Articles 53 and 55, including the issues set out in paragraph 2 of this Article. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 98(2).\n\n[Recital 175] In order to ensure uniform conditions for the implementation of this Regulation, implementing powers should be conferred on the Commission. Those powers should be exercised in accordance with Regulation (EU) No 182/2011 of the European Parliament and of the Council  ( 56 ) .\n\n[Article 58(2)] The implementing acts referred to in paragraph 1 shall ensure:\n(a) that AI regulatory sandboxes are open to any applying provider or prospective provider of an AI system who fulfils eligibility and selection criteria, which shall be transparent and fair, and that national competent authorities inform applicants of their decision within three months of the application;\n(b) that AI regulatory sandboxes allow broad and equal access and keep up with demand for participation; providers and prospective providers may also submit applications in partnerships with deployers and other relevant third parties;\n(c) that the detailed arrangements for, and conditions concerning AI regulatory sandboxes support, to the best extent possible, flexibility for national competent authorities to establish and operate their AI regulatory sandboxes;\n(d) that access to the AI regulatory sandboxes is free of charge for SMEs, including start-ups, without prejudice to exceptional costs that national competent authorities may recover in a fair and proportionate manner;\n(e) that they facilitate providers and prospective providers, by means of the learning outcomes of the AI regulatory sandboxes, in complying with conformity assessment obligations under this Regulation and the voluntary application of the codes of conduct referred to in Article 95;\n(f) that AI regulatory sandboxes facilitate the involvement of other relevant actors within the AI ecosystem, such as notified bodies and standardisation organisations, SMEs, including start-ups, enterprises, innovators, testing and experimentation facilities, research and experimentation labs and European Digital Innovation Hubs, centres of excellence, individual researchers, in order to allow and facilitate cooperation with the public and private sectors;\n(g) that procedures, processes and administrative requirements for application, selection, participation and exiting the AI regulatory sandbox are simple, easily intelligible, and clearly communicate\n\n[Article 1(2)] This Regulation lays down:\n(a) harmonised rules for the placing on the market, the putting into service, and the use of AI systems in the Union;\n(b) prohibitions of certain AI practices;\n(c) specific requirements for high-risk AI systems and obligations for operators of such systems;\n(d) harmonised transparency rules for certain AI systems;\n(e) harmonised rules for the placing on the market of general-purpose AI models;\n(f) rules on market monitoring, market surveillance, governance and enforcement;\n(g) measures to support innovation, with a particular focus on SMEs, including start-ups.\n\n[Article 99(1)] In accordance with the terms and conditions laid down in this Regulation, Member States shall lay down the rules on penalties and other enforcement measures, which may also include warnings and non-monetary measures, applicable to infringements of this Regulation by operators, and shall take all measures necessary to ensure that they are properly and effectively implemented, thereby taking into account the guidelines issued by the Commission pursuant to Article 96. The penalties provided for shall be effective, proportionate and dissuasive. They shall take into account the interests of SMEs, including start-ups, and their economic viability.\n\n[Article 6(1)] Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:\n(a) the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I;\n(b) the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a product, is required to undergo a third-party conformity assessment, with a view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex I.\n\n[Article 6(2)] In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.\n\n[Article 6(3)] By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.\nThe first subparagraph shall apply where any of the following conditions is fulfilled:\n(a) the AI system is intended to perform a narrow procedural task;\n(b) the AI system is intended to improve the result of a previously completed human activity;\n(c) the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or\n(d) the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III.\nNotwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.\n\n[Article 6(4)] A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall be subject to the registration obligation set out in Article 49(2). Upon request of national competent authorities, the provider shall provide the documentation of the assessment.\n\n[Article 78(1)] The Commission, market surveillance authorities and notified bodies and any other natural or legal person involved in the application of this Regulation shall, in accordance with Union or national law, respect the confidentiality of information and data obtained in carrying out their tasks and activities in such a manner as to protect, in particular:\n(a) the intellectual property rights and confidential business information or trade secrets of a natural or legal person, including source code, except in the cases referred to in Article 5 of Directive (EU) 2016/943 of the European Parliament and of the Council  ( 57 ) ;\n(b) the effective implementation of this Regulation, in particular for the purposes of inspections, investigations or audits;\n(c) public and national security interests;\n(d) the conduct of criminal or administrative proceedings;\n(e) information classified pursuant to Union or national law."
+      },
+      "total_latency": 23.12659192085266
+    },
+    "gen_model": "openai/gpt-oss-120b",
+    "router_model": "openai/gpt-oss-20b",
+    "generated_at": "2026-09-15"
+  }
+]
