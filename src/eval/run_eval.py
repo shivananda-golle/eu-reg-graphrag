@@ -6,16 +6,20 @@ and an interpretable retrieval metric: context_recall = fraction of the
 expected articles/annexes that retrieval actually surfaced. This is what
 directly shows graph/hybrid beating vector on cross-reference questions.
 
-Resumable: results are saved after each run, so a timeout just resumes.
+Resumable: results are saved after each run, so a timeout just resumes. Each row
+records the models that produced it, so results from different model generations
+can't be silently mixed.
 
-Run (repeat until DONE):  uv run python -m src.eval.run_eval
+Run (repeat until DONE):  uv run python -m src.eval.run_eval [--strategies vector graph]
 """
 
+import argparse
 import json
 import re
 from pathlib import Path
 
 from src.agent.agent import ask_traced
+from src.config import GEN_MODEL, ROUTER_MODEL
 
 GOLD_PATH = Path("data/eval/gold.json")
 RESULTS_PATH = Path("data/eval/results.json")
@@ -35,17 +39,30 @@ def cited(citations: list[str]) -> tuple[set, set]:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strategies", nargs="+", choices=STRATEGIES, default=STRATEGIES)
+    strategies = ap.parse_args().strategies
+
     gold = json.loads(GOLD_PATH.read_text(encoding="utf-8"))
     results = []
     if RESULTS_PATH.exists():
         results = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    stale = {r.get("gen_model") for r in results} - {GEN_MODEL}
+    if stale:
+        raise SystemExit(
+            f"{RESULTS_PATH} holds results from other models {stale}; archive it "
+            "before evaluating with " + GEN_MODEL
+        )
     done = {(r["id"], r["strategy"]) for r in results}
 
-    todo = [(q, s) for q in gold for s in STRATEGIES if (q["id"], s) not in done]
+    todo = [(q, s) for q in gold for s in strategies if (q["id"], s) not in done]
     print(f"{len(done)} done, {len(todo)} to run")
 
     for q, strategy in todo:
         res = ask_traced(q["question"], strategy)
+        if fb := res["trace"]["retrieve"].get("fallback"):
+            # A degraded run would be scored as the wrong strategy — never record it.
+            raise SystemExit(f"aborting [{q['id']} {strategy}]: {fb}")
         units = res["trace"]["retrieve"]["units"]
         citations = [u["citation"] for u in units]
         got_art, got_anx = cited(citations)
@@ -59,6 +76,8 @@ def main() -> None:
             "id": q["id"],
             "category": q["category"],
             "strategy": strategy,
+            "gen_model": GEN_MODEL,
+            "router_model": ROUTER_MODEL,
             "question": q["question"],
             "reference_answer": q["reference_answer"],
             "answer": res["answer"],

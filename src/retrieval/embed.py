@@ -10,6 +10,7 @@ Run:  uv run python -m src.retrieval.embed   (loads the model + sanity check)
 
 import json
 import os
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -20,15 +21,18 @@ MODEL_NAME = "BAAI/bge-small-en-v1.5"
 # and subsequent loads are seconds, not a re-download.
 CACHE_DIR = str(Path.home() / ".cache" / "fastembed")
 _model: TextEmbedding | None = None
+_model_lock = threading.Lock()
 
 
 def get_model() -> TextEmbedding:
     global _model
     if _model is None:
-        # threads = all cores: ONNX defaults can run single-threaded on CPU.
-        _model = TextEmbedding(
-            model_name=MODEL_NAME, cache_dir=CACHE_DIR, threads=os.cpu_count()
-        )
+        with _model_lock:  # concurrent first calls must not load the model twice
+            if _model is None:
+                # threads = all cores: ONNX defaults can run single-threaded on CPU.
+                _model = TextEmbedding(
+                    model_name=MODEL_NAME, cache_dir=CACHE_DIR, threads=os.cpu_count()
+                )
     return _model
 
 

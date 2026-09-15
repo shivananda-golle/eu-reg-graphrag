@@ -12,14 +12,16 @@ The router only chooses a strategy; the actual retrieval stays deterministic
 Run:  uv run python -m src.agent.router
 """
 
+import re
 import time
 
 from dotenv import load_dotenv
 from groq import Groq
 
+from src.config import ROUTER_MODEL, reasoning_kw
+
 load_dotenv()
 
-MODEL = "llama-3.3-70b-versatile"
 STRATEGIES = {"vector", "graph", "hybrid"}
 
 ROUTER_SYSTEM = (
@@ -36,22 +38,28 @@ ROUTER_SYSTEM = (
 )
 
 
+def parse_strategy(reply: str | None) -> str:
+    """First valid strategy word in the model's reply; hybrid if there is none."""
+    words = re.findall(r"[a-z]+", (reply or "").lower())
+    return next((w for w in words if w in STRATEGIES), "hybrid")
+
+
 def route_with_meta(query: str) -> tuple[str, dict, float]:
     """Route and also return token usage + latency (for the trace UI)."""
     client = Groq()
     t0 = time.time()
     resp = client.chat.completions.create(
-        model=MODEL,
+        model=ROUTER_MODEL,
         temperature=0,
-        max_tokens=4,
+        max_tokens=512,  # headroom for the model's (hidden) reasoning tokens
         messages=[
             {"role": "system", "content": ROUTER_SYSTEM},
             {"role": "user", "content": query},
         ],
+        **reasoning_kw(ROUTER_MODEL),
     )
     latency = time.time() - t0
-    word = resp.choices[0].message.content.strip().lower()
-    strategy = word if word in STRATEGIES else "hybrid"
+    strategy = parse_strategy(resp.choices[0].message.content)
     u = resp.usage
     usage = {"prompt": u.prompt_tokens, "completion": u.completion_tokens, "total": u.total_tokens}
     return strategy, usage, latency

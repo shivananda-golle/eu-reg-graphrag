@@ -14,11 +14,11 @@ import time
 from dotenv import load_dotenv
 from groq import Groq
 
+from src.config import GEN_MODEL, reasoning_kw
 from src.retrieval.search import search
 
 load_dotenv()
 
-MODEL = "llama-3.3-70b-versatile"
 MAX_CHARS = 2000  # cap each chunk so one huge paragraph can't dominate the prompt
 
 SYSTEM = (
@@ -39,12 +39,13 @@ def generate_with_meta(query: str, passages: list[dict]) -> tuple[str, dict, flo
     client = Groq()
     t0 = time.time()
     resp = client.chat.completions.create(
-        model=MODEL,
+        model=GEN_MODEL,
         temperature=0,
         messages=[
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Question: {query}\n\nContext:\n{context}"},
         ],
+        **reasoning_kw(GEN_MODEL),
     )
     latency = time.time() - t0
     u = resp.usage

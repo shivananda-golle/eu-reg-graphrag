@@ -16,6 +16,7 @@ import sys
 # Make `src` importable when launched via `streamlit run`.
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
+import groq
 import streamlit as st
 
 from src.agent.agent import ask_traced, condense_query
@@ -36,13 +37,8 @@ def _warm():
     get_model()  # load the embedding model once, not per message
     # Build the Qdrant index from the baked embeddings if it isn't there yet
     # (fresh container). Cheap — seconds — and only runs once per boot.
-    from qdrant_client import QdrantClient
-
-    from src.retrieval.index import COLLECTION, QDRANT_PATH, build_index
-    client = QdrantClient(path=QDRANT_PATH)
-    missing = not client.collection_exists(COLLECTION)
-    client.close()
-    if missing:
+    from src.retrieval.index import COLLECTION, build_index, get_client
+    if not get_client().collection_exists(COLLECTION):
         build_index()
     return True
 
@@ -55,6 +51,9 @@ def render_trace(tr: dict, condensed: str | None) -> None:
     route, retr, gen = tr["route"], tr["retrieve"], tr["generate"]
     route_tokens = route.get("tokens", {}).get("total", 0)
     total_tokens = route_tokens + gen["tokens"]["total"]
+
+    if retr.get("fallback"):
+        st.warning(retr["fallback"], icon="⚠️")
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Strategy", route["strategy"] + (" (manual)" if route.get("manual") else " (auto)"))
@@ -125,7 +124,24 @@ if prompt := st.chat_input("Ask about the EU AI Act…"):
         with st.spinner("Routing, retrieving, generating…"):
             history = [(m["role"], m["content"]) for m in st.session_state.messages[:-1]]
             standalone = condense_query(history, prompt)
-            result = ask_traced(standalone, STRATEGIES[choice])
+            try:
+                result = ask_traced(standalone, STRATEGIES[choice])
+            except groq.RateLimitError:
+                result = None
+                error = ("The demo's free LLM quota is used up for the moment (Groq rate "
+                         "limit). Please try again in a minute.")
+            except groq.APIError as e:
+                result = None
+                error = "The language model service is unavailable right now. Please try again shortly."
+                print(f"[app] LLM error: {e!r}")
+            except Exception as e:  # never show a stack trace to a visitor
+                result = None
+                error = "Something went wrong while answering. Please try again."
+                print(f"[app] unexpected error: {e!r}")
+        if result is None:
+            st.error(error)
+            st.session_state.messages.pop()  # drop the unanswered turn so history stays clean
+            st.stop()
         st.markdown(result["answer"])
         condensed = standalone if standalone.strip() != prompt.strip() else None
         render_trace(result["trace"], condensed)

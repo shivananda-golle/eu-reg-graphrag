@@ -5,7 +5,7 @@
 FROM python:3.12-slim
 
 # uv (fast, reproducible installs)
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.11.18 /uv /usr/local/bin/uv
 
 # Run as non-root uid 1000 (Hugging Face Spaces convention).
 RUN useradd -m -u 1000 user

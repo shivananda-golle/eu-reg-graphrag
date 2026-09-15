@@ -17,9 +17,10 @@ import os
 
 from dotenv import load_dotenv
 
+from src.config import GEN_MODEL
+
 load_dotenv()
 
-GEN_MODEL = "llama-3.3-70b-versatile"
 _client = None
 
 
@@ -61,6 +62,7 @@ def log_run(query: str, result: dict) -> None:
                     "units": retr["n"],
                     "latency_s": retr["latency"],
                     "context_chars": retr["context_chars"],
+                    "fallback_from": retr.get("fallback_from"),
                 })
 
             with lf.start_as_current_observation(

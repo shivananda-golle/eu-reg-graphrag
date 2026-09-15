@@ -25,3 +25,4 @@ data/eval/results.json
 .ipynb_checkpoints/
 *.db
 qdrant_storage/
+data/eval/archive/

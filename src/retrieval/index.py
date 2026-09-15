@@ -12,7 +12,9 @@ real chunk_id in the payload. Distance = cosine (vectors are normalized).
 Run:  uv run python -m src.retrieval.index
 """
 
+import atexit
 import json
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +28,22 @@ COLLECTION = "ai_act"
 DIM = 384
 CHUNKS_PATH = Path("data/processed/ai_act_chunks.jsonl")
 EMB_PATH = Path("data/processed/embeddings.npy")
+
+_client: QdrantClient | None = None
+_client_lock = threading.Lock()
+
+
+def get_client() -> QdrantClient:
+    """One process-wide Qdrant client. Embedded (path) mode holds an exclusive
+    lock on the storage folder, so opening a client per query breaks as soon as
+    two requests overlap (e.g. two users of the web app). All callers share this."""
+    global _client
+    if _client is None:
+        with _client_lock:  # concurrent first calls must not open two clients
+            if _client is None:
+                _client = QdrantClient(path=QDRANT_PATH)
+                atexit.register(_client.close)  # release the lock before interpreter teardown
+    return _client
 
 
 def load_chunks() -> list[dict]:
@@ -47,7 +65,7 @@ def build_index() -> None:
         print(f"embedding {len(chunks)} chunks (no usable cache)...")
         vectors = embed_passages([c["text"] for c in chunks])
 
-    client = QdrantClient(path=QDRANT_PATH)
+    client = get_client()
     if client.collection_exists(COLLECTION):
         client.delete_collection(COLLECTION)          # idempotent rebuild
     client.create_collection(

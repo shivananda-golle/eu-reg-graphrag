@@ -14,6 +14,7 @@ Run:  uv run python -m src.agent.agent "your question"
 
 import os
 import sys
+import threading
 import time
 from typing import Annotated
 
@@ -24,7 +25,8 @@ from neo4j import GraphDatabase
 from typing_extensions import TypedDict
 
 from src.agent.observability import log_run
-from src.agent.router import MODEL, route_with_meta
+from src.agent.router import route_with_meta
+from src.config import ROUTER_MODEL, reasoning_kw
 from src.retrieval.graph_search import ensure_fulltext_index, graph_retrieve
 from src.retrieval.hybrid import hybrid_retrieve
 from src.retrieval.rag import generate_with_meta
@@ -40,33 +42,57 @@ def condense_query(history: list[tuple[str, str]], question: str) -> str:
     if not history:
         return question
     convo = "\n".join(f"{role}: {content}" for role, content in history[-6:])
-    client = Groq()
-    resp = client.chat.completions.create(
-        model=MODEL,
-        temperature=0,
-        max_tokens=80,
-        messages=[
-            {"role": "system", "content":
-                "Rewrite the user's latest message into a single standalone question "
-                "about the EU AI Act, resolving references like 'it', 'that', 'they'. "
-                "If it is already standalone, return it unchanged. Output only the question."},
-            {"role": "user", "content": f"Conversation so far:\n{convo}\n\nLatest message: {question}"},
-        ],
-    )
-    return resp.choices[0].message.content.strip()
+    try:
+        resp = Groq().chat.completions.create(
+            model=ROUTER_MODEL,
+            temperature=0,
+            max_tokens=512,  # headroom for the model's (hidden) reasoning tokens
+            messages=[
+                {"role": "system", "content":
+                    "Rewrite the user's latest message into a single standalone question "
+                    "about the EU AI Act, resolving references like 'it', 'that', 'they'. "
+                    "If it is already standalone, return it unchanged. Output only the question."},
+                {"role": "user", "content": f"Conversation so far:\n{convo}\n\nLatest message: {question}"},
+            ],
+            **reasoning_kw(ROUTER_MODEL),
+        )
+    except Exception as e:  # condensing is a nicety; the raw question still retrieves
+        print(f"[condense] failed, using the question as-is: {e!r}")
+        return question
+    return (resp.choices[0].message.content or "").strip() or question
+
 
 _driver = None
+_driver_lock = threading.Lock()
+
+# Circuit breaker: after a graph failure, skip Neo4j for a while so every request
+# doesn't pay the connection timeout while the database is down (e.g. a paused
+# free-tier AuraDB instance).
+GRAPH_RETRY_AFTER_S = 60
+_graph_down_until = 0.0
 
 
 def get_driver():
     """Lazy Neo4j driver, reused across calls (graph/hybrid strategies)."""
     global _driver
     if _driver is None:
-        _driver = GraphDatabase.driver(
-            os.environ["NEO4J_URI"],
-            auth=(os.environ["NEO4J_USERNAME"], os.environ["NEO4J_PASSWORD"]),
-        )
-        ensure_fulltext_index(_driver)
+        with _driver_lock:  # concurrent first calls must not open two pools
+            if _driver is None:
+                driver = GraphDatabase.driver(
+                    os.environ["NEO4J_URI"],
+                    auth=(os.environ["NEO4J_USERNAME"], os.environ["NEO4J_PASSWORD"]),
+                    connection_timeout=5,
+                    # execute_query retries with backoff for up to 30s by default;
+                    # keep short retries for blips but fail fast when the DB is down.
+                    max_transaction_retry_time=5,
+                )
+                try:
+                    driver.verify_connectivity()  # not retried: a dead DB fails in ~1s
+                    ensure_fulltext_index(driver)
+                except Exception:
+                    driver.close()
+                    raise
+                _driver = driver  # publish only once fully initialised
     return _driver
 
 
@@ -106,7 +132,13 @@ def route_node(state: AgentState) -> dict:
     forced = state.get("forced_strategy")
     if forced:
         return {"strategy": forced, "trace": {"route": {"strategy": forced, "manual": True}}}
-    strategy, usage, latency = route_with_meta(state["query"])
+    try:
+        strategy, usage, latency = route_with_meta(state["query"])
+    except Exception as e:  # router is an optimisation; hybrid is the best all-rounder
+        print(f"[router] failed, defaulting to hybrid: {e!r}")
+        return {"strategy": "hybrid", "trace": {"route": {
+            "strategy": "hybrid", "manual": False, "error": type(e).__name__,
+            "tokens": {"prompt": 0, "completion": 0, "total": 0}, "latency": 0.0}}}
     return {
         "strategy": strategy,
         "trace": {"route": {"strategy": strategy, "manual": False, "tokens": usage, "latency": latency}},
@@ -123,16 +155,33 @@ def vector_node(state: AgentState) -> dict:
     return {"passages": units, "trace": {"retrieve": _retrieval_detail("vector", units, time.time() - t0)}}
 
 
-def graph_node(state: AgentState) -> dict:
+def _graph_or_fallback(strategy: str, retrieve, state: AgentState) -> dict:
+    """Run a Neo4j-backed strategy; if the graph is unreachable, degrade to vector
+    search and say so in the trace instead of failing the whole answer."""
+    global _graph_down_until
     t0 = time.time()
-    units = graph_retrieve(get_driver(), state["query"])
-    return {"passages": units, "trace": {"retrieve": _retrieval_detail("graph", units, time.time() - t0)}}
+    if time.time() >= _graph_down_until:
+        try:
+            units = retrieve(get_driver(), state["query"])
+            return {"passages": units,
+                    "trace": {"retrieve": _retrieval_detail(strategy, units, time.time() - t0)}}
+        except Exception as e:
+            print(f"[{strategy}] graph unavailable, falling back to vector: {e!r}")
+            _graph_down_until = time.time() + GRAPH_RETRY_AFTER_S
+    out = vector_node(state)
+    out["trace"]["retrieve"].update(
+        fallback_from=strategy, latency=time.time() - t0,
+        fallback=f"Knowledge graph unavailable — {strategy} retrieval fell back to vector search.",
+    )
+    return out
+
+
+def graph_node(state: AgentState) -> dict:
+    return _graph_or_fallback("graph", graph_retrieve, state)
 
 
 def hybrid_node(state: AgentState) -> dict:
-    t0 = time.time()
-    units = hybrid_retrieve(get_driver(), state["query"])
-    return {"passages": units, "trace": {"retrieve": _retrieval_detail("hybrid", units, time.time() - t0)}}
+    return _graph_or_fallback("hybrid", hybrid_retrieve, state)
 
 
 def generate_node(state: AgentState) -> dict:

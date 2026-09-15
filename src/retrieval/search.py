@@ -10,22 +10,16 @@ Run:  uv run python -m src.retrieval.search "your question here"
 
 import sys
 
-from qdrant_client import QdrantClient
-
 from src.retrieval.embed import embed_query
-from src.retrieval.index import COLLECTION, QDRANT_PATH
+from src.retrieval.index import COLLECTION, get_client
 
 
 def search(query: str, k: int = 5) -> list:
     """Return the top-k chunk hits (each has .score and .payload)."""
-    client = QdrantClient(path=QDRANT_PATH)
-    try:
-        qv = embed_query(query)
-        return client.query_points(
-            COLLECTION, query=qv.tolist(), limit=k, with_payload=True
-        ).points
-    finally:
-        client.close()
+    qv = embed_query(query)
+    return get_client().query_points(
+        COLLECTION, query=qv.tolist(), limit=k, with_payload=True
+    ).points
 
 
 if __name__ == "__main__":
